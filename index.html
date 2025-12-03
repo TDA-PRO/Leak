@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>হাছনাহেনা সেট</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #8a2be2;
+            --secondary-color: #ff69b4;
+            --accent-color: #00ced1;
+            --text-color: #2c3e50;
+            --light-bg: #f9f7fd;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            direction: ltr;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-wrapper {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo {
+            height: 80px;
+            width: 80px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);
+            border: 3px solid white;
+            object-fit: cover;
+            background: linear-gradient(135deg, #8a2be2, #ff69b4);
+            padding: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-backup {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+        }
+        
+        .logo.failed + .logo-backup {
+            opacity: 1;
+        }
+        
+        .site-name {
+            font-size: 32px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tagline {
+            font-size: 18px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 8px;
+            background: rgba(138, 43, 226, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        /* Banner Styles */
+        .banner {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .banner:hover img {
+            transform: scale(1.02);
+        }
+        
+        .banner-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .banner-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .banner-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 40px;
+            border-bottom: 3px dashed var(--accent-color);
+        }
+        
+        .welcome-title {
+            font-size: 42px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .welcome-title:after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 5px;
+            background: var(--gradient);
+            bottom: -15px;
+            left: 15%;
+            border-radius: 3px;
+        }
+        
+        .welcome-text {
+            font-size: 20px;
+            line-height: 1.9;
+            margin-top: 30px;
+            text-align: justify;
+            padding: 0 20px;
+        }
+        
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 22px;
+        }
+        
+        .special-message {
+            background: linear-gradient(135deg, #f0e6ff, #e6f4ff);
+            border-radius: 15px;
+            padding: 35px;
+            margin: 40px 0;
+            border-left: 8px solid var(--secondary-color);
+            box-shadow: 0 6px 20px rgba(138, 43, 226, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .special-message:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+        
+        .message-title {
+            font-size: 28px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .message-content {
+            font-size: 26px;
+            line-height: 1.8;
+            color: #2c3e50;
+            font-weight: 600;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .message-icon {
+            font-size: 32px;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+        
+        /* Features Section */
+        .features-section {
+            margin-top: 50px;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 35px;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(to bottom right, #ffffff, #f9f4ff);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid #e9dfff;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--gradient);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.2);
+            border-color: var(--primary-color);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .feature-title {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .feature-text {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: var(--gradient);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #00ced1, #ff69b4, #8a2be2);
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .footer-text {
+            font-size: 20px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .copyright {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Image Error Handling */
+        .image-error {
+            display: none;
+            color: #ff4444;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .banner {
+                height: 280px;
+            }
+            
+            .banner-title {
+                font-size: 28px;
+            }
+            
+            .banner-subtitle {
+                font-size: 18px;
+            }
+            
+            .main-content {
+                padding: 30px;
+            }
+            
+            .welcome-title {
+                font-size: 34px;
+            }
+            
+            .message-content {
+                font-size: 22px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .site-name {
+                font-size: 28px;
+            }
+            
+            .banner {
+                height: 220px;
+            }
+            
+            .banner-text {
+                padding: 20px;
+            }
+            
+            .banner-title {
+                font-size: 24px;
+            }
+            
+            .main-content {
+                padding: 25px;
+            }
+            
+            .welcome-title {
+                font-size: 28px;
+            }
+            
+            .welcome-text {
+                font-size: 18px;
+                padding: 0;
+            }
+            
+            .special-message {
+                padding: 25px;
+            }
+            
+            .message-content {
+                font-size: 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-wrapper {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .logo {
+                height: 70px;
+                width: 70px;
+            }
+            
+            .site-name {
+                font-size: 24px;
+            }
+            
+            .tagline {
+                font-size: 16px;
+            }
+            
+            .banner {
+                height: 180px;
+            }
+            
+            .message-content {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-wrapper">
+                        <img src="https://i.postimg.cc/fR5MfRmd/bird-colorful-gradient-design-vector-343694-2506.jpg" 
+                             alt="হাছনাহেনা সেট লোগো" 
+                             class="logo"
+                             onerror="this.classList.add('failed')">
+                        <div class="logo-backup">হা.সেট</div>
+                    </div>
+                    <div>
+                        <h1 class="site-name">হাছনাহেনা সেট</h1>
+                        <p class="tagline">লিকড প্রশ্ন পাবেন সবার আগে</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Banner Section -->
+    <div class="container">
+        <div class="banner">
+            <img src="https://i.postimg.cc/02FQJQGj/In-Shot-20251203_223751647.jpg" 
+                 alt="হাছনাহেনা সেট ব্যানার"
+                 onerror="this.src='https://via.placeholder.com/1200x350/8a2be2/ffffff?text=হাছনাহেনা+সেট+ব্যানার'">
+            <div class="banner-text">
+                <h2 class="banner-title">All Questions In One Place</h2>
+                <p class="banner-subtitle">সমস্ত প্রশ্ন এক জায়গায়</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <div class="welcome-section">
+                <h2 class="welcome-title">স্বাগতম হাছনাহেনা সেটে</h2>
+                <div class="special-message">
+                    <h3 class="message-title"><span class="message-icon">🎯</span> বিশেষ বিজ্ঞপ্তি</h3>
+                    <p class="message-content">হাছনাহেনা এখানে লিকড প্রশ্ন পাবেন সবার আগে।</p>
+                </div>
+                <p class="welcome-text">
+                    <span class="highlight">হাছনাহেনা সেট</span> বাংলা প্রকাশনা ও শিক্ষা জগতের একটি অগ্রণী প্রতিষ্ঠান। আমরা আমাদের সদস্যদের জন্য সর্বদা নতুন ও গুরুত্বপূর্ণ তথ্য সরবরাহ করে থাকি। 
+                    <br><br>
+                    আমাদের মূল লক্ষ্য হলো বাংলা ভাষায় শিক্ষা ও প্রকাশনা সম্পর্কিত সকল গুরুত্বপূর্ণ প্রশ্ন ও তথ্য আপনার কাছে পৌঁছে দেওয়া। হাছনাহেনা সেটের মাধ্যমে আপনি প্রকাশনা জগতের আপডেট তথ্য, বিশেষ অফার এবং গুরুত্বপূর্ণ প্রশ্নগুলো পেয়ে যাবেন।
+                    <br><br>
+                    আমরা বিশ্বাস করি যে জ্ঞান বিতরণের মাধ্যমেই একটি জাতির উন্নতি সম্ভব। তাই হাছনাহেনা সেটের মাধ্যমে আমরা বাংলা ভাষায় মানসম্মত তথ্য ও প্রকাশনা নিয়ে আপনার সামনে উপস্থিত হওয়ার চেষ্টা করছি।
+                </p>
+            </div>
+            
+            <div class="features-section">
+                <h3 class="section-title">আমাদের সেবাসমূহ</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h4 class="feature-title">দ্রুত প্রশ্ন প্রাপ্তি</h4>
+                        <p class="feature-text">আমাদের সদস্যরা সকল গুরুত্বপূর্ণ লিকড প্রশ্ন পাবেন সবার আগে। নিয়মিত আপডেট ও বিশেষ নোটিফিকেশন পাবেন।</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h4 class="feature-title">সম্পূর্ণ সমাধান</h4>
+                        <p class="feature-text">প্রতিটি প্রশ্নের সম্পূর্ণ ও সঠিক সমাধান পাবেন আমাদের কাছ থেকে। বিস্তারিত ব্যাখ্যা সহ সমাধান দেওয়া হয়।</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h4 class="feature-title">বিশ্বস্ততা নিশ্চিত</h4>
+                        <p class="feature-text">আমরা আমাদের সদস্যদের তথ্যের গোপনীয়তা রক্ষা করি। সমস্ত তথ্য নিরাপদ ও সুরক্ষিতভাবে সংরক্ষণ করা হয়।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">হাছনাহেনা সেট</div>
+                <p class="footer-text">লিকড প্রশ্ন পাবেন সবার আগে - সকল গুরুত্বপূর্ণ প্রশ্ন ও আপডেটের জন্য আমাদের সাথে থাকুন</p>
+                <p class="footer-text">বাংলা প্রকাশনা ও শিক্ষা জগতের আপ টু ডেট তথ্য পেতে ভিজিট করুন নিয়মিত</p>
+                <p class="copyright">© ২০২৫ হাছনাহেনা সেট প্রকাশনী। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to feature cards on scroll
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            featureCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(card);
+            });
+            
+            // Animate special message
+            const specialMessage = document.querySelector('.special-message');
+            specialMessage.style.opacity = '0';
+            specialMessage.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                specialMessage.style.transition = 'opacity 1s ease, transform 1s ease';
+                specialMessage.style.opacity = '1';
+                specialMessage.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Add logo error handling
+            const logo = document.querySelector('.logo');
+            logo.onerror = function() {
+                this.style.display = 'none';
+                console.log('লোগো লোড হতে সমস্যা হচ্ছে। ব্যাকআপ দেখানো হচ্ছে।');
+            };
+            
+            // Add welcome message in console
+            console.log('%c হাছনাহেনা সেট! 🎯', 'color: #8a2be2; font-size: 20px; font-weight: bold;');
+            console.log('%c লিকড প্রশ্ন পাবেন সবার আগে!', 'color: #ff69b4; font-size: 16px; font-weight: bold;');
+            console.log('%c লোগো সাইজ: 80x80 পিক্সেল', 'color: #00ced1; font-size: 14px;');
+            console.log('%c ব্যানার সাইজ: 1200x350 পিক্সেল', 'color: #00ced1; font-size: 14px;');
+        });
+    </script>
+</body>
+</html>
